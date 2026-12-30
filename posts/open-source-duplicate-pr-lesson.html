@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Duplicate PR, and What Open Source Taught Me in One Week — Vaibhav Yadav</title><meta name="description" content="A Submitty PR that duplicated existing work, a Django issue with a hidden draft PR, and the checklist I now run before every contribution.">
+<meta property="og:title" content="My Duplicate PR, and What Open Source Taught Me in One Week"><meta property="og:description" content="A Submitty PR that duplicated existing work, a Django issue with a hidden draft PR, and the checklist I now run before every contribution."><meta property="og:type" content="article">
+<link rel="stylesheet" href="../assets/style.css"><link rel="alternate" type="application/rss+xml" title="Vaibhav Yadav Blog" href="../feed.xml"></head>
+<body><header><div class="wrap"><nav><a class="brand" href="../index.html">Vaibhav<span>.</span>dev</a><div><a href="../index.html">Posts</a> &nbsp; <a href="../about.html">About</a> &nbsp; <a href="../tags.html">Tags</a> &nbsp; <a href="../feed.xml">RSS</a></div></nav></div></header>
+<main class="wrap"><article><p class="meta">2026-12-30 · Vaibhav Yadav</p><h1>My Duplicate PR, and What Open Source Taught Me in One Week</h1><p><a class="tag" href="../tags.html#open-source">open-source</a> <a class="tag" href="../tags.html#gsoc">gsoc</a> <a class="tag" href="../tags.html#django">django</a> <a class="tag" href="../tags.html#submitty">submitty</a></p>
+<p>My first serious open-source PR, to Submitty, got a maintainer review I will not forget: it duplicated PR #13778, which was already tested and waiting for re-review. I had checked the issue for linked PRs. I had not searched the repository's open PRs.</p>
+<h2>The lesson</h2>
+<p>Checking the issue is not checking for duplicates. Competing work often lives in an unlinked PR. My checklist now:</p>
+<ol>
+<li>Search open PRs by files, components and keywords — not just the issue number.</li>
+<li>Read recent comments; someone may have claimed it verbally.</li>
+<li>For UI changes: local testing and before/after screenshots, or do not submit.</li>
+<li>Follow the project's title and template conventions exactly.</li>
+<li>Disclose AI assistance where the template asks. Django's does.</li>
+</ol>
+<h2>Applying it</h2>
+<p>Days later, preparing a Django fix for issue #1476, the deeper check found a stale draft PR #1804 already addressing it. Instead of duplicating, I commented asking whether it was abandoned and whether I could pick it up. The same day, I reviewed an open Django PR on mobile navigation accessibility — maintainers say review is contribution too, and they are right: I learned the codebase faster reviewing than I would have fixing.</p>
+<h2>What I tell juniors now</h2>
+<p>A merged small PR beats an abandoned large one. A gracious comment beats a duplicate. And honesty about testing — what you ran, what you did not — is what maintainers actually trust.</p>
+</article></main><footer><div class="wrap">© 2026 Vaibhav Yadav · B.Tech CSE, MPEC Kanpur · <a href="https://github.com/vaibhavy06">GitHub</a></div></footer></body></html>

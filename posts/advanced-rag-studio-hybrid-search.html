@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced RAG Studio: Hybrid Search, Explained by Building It — Vaibhav Yadav</title><meta name="description" content="BM25 + TF-IDF cosine + Reciprocal Rank Fusion + reranking, with citations and a not-found guardrail — and an honest note on what is not running.">
+<meta property="og:title" content="Advanced RAG Studio: Hybrid Search, Explained by Building It"><meta property="og:description" content="BM25 + TF-IDF cosine + Reciprocal Rank Fusion + reranking, with citations and a not-found guardrail — and an honest note on what is not running."><meta property="og:type" content="article">
+<link rel="stylesheet" href="../assets/style.css"><link rel="alternate" type="application/rss+xml" title="Vaibhav Yadav Blog" href="../feed.xml"></head>
+<body><header><div class="wrap"><nav><a class="brand" href="../index.html">Vaibhav<span>.</span>dev</a><div><a href="../index.html">Posts</a> &nbsp; <a href="../about.html">About</a> &nbsp; <a href="../tags.html">Tags</a> &nbsp; <a href="../feed.xml">RSS</a></div></nav></div></header>
+<main class="wrap"><article><p class="meta">2026-12-30 · Vaibhav Yadav</p><h1>Advanced RAG Studio: Hybrid Search, Explained by Building It</h1><p><a class="tag" href="../tags.html#ai">ai</a> <a class="tag" href="../tags.html#rag">rag</a> <a class="tag" href="../tags.html#llm">llm</a> <a class="tag" href="../tags.html#python">python</a></p>
+<p>I saw a post about a Bedrock Managed Knowledge Base chatbot in about 75 lines of Python and thought: I want to build something like this, but understand every moving part. So I built Advanced RAG Studio.</p>
+<h2>Why hybrid search?</h2>
+<p>Keyword search (BM25) is great at exact terms — error codes, names, numbers. Vector-style similarity (here TF-IDF cosine) is better at paraphrases. Neither alone is enough, so the studio runs both and fuses the rankings with Reciprocal Rank Fusion:</p>
+<div class="eq">RRF(d) = Σ 1 / (k + rank<sub>i</sub>(d))</div>
+<p>Then a reranking pass scores chunks again, and every chunk shows its scores — BM25, cosine, fused — so retrieval is explainable, not magic.</p>
+<h2>Grounded answers</h2>
+<p>Answers are extractive, with inline citations, page numbers and a confidence score. If the documents do not contain the answer, the system says so instead of hallucinating — the not-found guardrail is the feature I am proudest of. Chunk size and overlap are tunable, with a chunk explorer so you can see exactly what the retriever sees.</p>
+<h2>The honest limitation</h2>
+<p>Without AWS credentials, Bedrock and Nova Lite are not actually running in the demo; answers are extractive and TF-IDF is not true embeddings. The UI says this plainly, and the repo includes a <code>bedrock_rag.py</code> upgrade path using the two-step pattern: <code>retrieve()</code> from the knowledge base, then <code>converse()</code> with Nova Lite for grounded generation.</p>
+<p>Live: <a href="https://advanced-rag-studio.vercel.app">advanced-rag-studio.vercel.app</a></p>
+</article></main><footer><div class="wrap">© 2026 Vaibhav Yadav · B.Tech CSE, MPEC Kanpur · <a href="https://github.com/vaibhavy06">GitHub</a></div></footer></body></html>

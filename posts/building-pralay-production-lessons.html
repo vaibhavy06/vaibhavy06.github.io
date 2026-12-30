@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building PRALAY: A Disaster Platform, and the Production Lessons That Hurt — Vaibhav Yadav</title><meta name="description" content="How I built PRALAY for Smart India Hackathon, then found my live API was dead, my bundle was 1.97 MB, and my JWT secret was hardcoded — and fixed all of it.">
+<meta property="og:title" content="Building PRALAY: A Disaster Platform, and the Production Lessons That Hurt"><meta property="og:description" content="How I built PRALAY for Smart India Hackathon, then found my live API was dead, my bundle was 1.97 MB, and my JWT secret was hardcoded — and fixed all of it."><meta property="og:type" content="article">
+<link rel="stylesheet" href="../assets/style.css"><link rel="alternate" type="application/rss+xml" title="Vaibhav Yadav Blog" href="../feed.xml"></head>
+<body><header><div class="wrap"><nav><a class="brand" href="../index.html">Vaibhav<span>.</span>dev</a><div><a href="../index.html">Posts</a> &nbsp; <a href="../about.html">About</a> &nbsp; <a href="../tags.html">Tags</a> &nbsp; <a href="../feed.xml">RSS</a></div></nav></div></header>
+<main class="wrap"><article><p class="meta">2026-12-31 · Vaibhav Yadav</p><h1>Building PRALAY: A Disaster Platform, and the Production Lessons That Hurt</h1><p><a class="tag" href="../tags.html#projects">projects</a> <a class="tag" href="../tags.html#fastapi">fastapi</a> <a class="tag" href="../tags.html#react">react</a> <a class="tag" href="../tags.html#production">production</a></p>
+<p>PRALAY is my Smart India Hackathon project: an AI disaster rehearsal platform for the Himalayan districts of Uttarakhand — live weather, a GIS risk map, what-if simulations and evacuation routing. Building the demo was the easy part. Making it production-grade taught me more.</p>
+<h2>The audit that hurt</h2>
+<ul>
+<li><strong>My live API was dead.</strong> The deployed site was frontend-only; every <code>/api/*</code> call returned index.html. It looked alive and did nothing.</li>
+<li><strong>The backend could not start fresh.</strong> Two missing dependencies meant a clean install crashed with a 500.</li>
+<li><strong>1.97 MB of JavaScript</strong> in a single bundle, on a platform meant for people on slow connections in the hills.</li>
+<li><strong>A hardcoded JWT secret</strong> in code and in <code>.env.example</code>. The classic.</li>
+<li><strong>Fake metrics.</strong> "Precision 91.2%, ROC-AUC 0.96" — numbers I could not defend in an interview.</li>
+</ul>
+<h2>The fixes</h2>
+<p>Lazy routes and manual chunks brought initial JS from 1.97 MB to about 225 KB. Secrets moved to environment variables, CORS became an allowlist, security headers and immutable caching went in via <code>vercel.json</code>, and every simulated number got a clear DEMO label — on a disaster platform, an unlabelled simulation is not a feature, it is a hazard. Backend tests went to 9/9 passing, and live weather comes from Open-Meteo with <code>is_mock: false</code> stated honestly.</p>
+<h2>Lessons</h2>
+<ol>
+<li>Verify the live link, not your laptop. "Works locally" is where bugs hide.</li>
+<li>Never publish a metric you cannot reproduce.</li>
+<li>Demo data must be labelled demo, especially when the domain is safety.</li>
+<li>Production is a checklist: secrets, headers, caching, error boundaries, honest README.</li>
+</ol>
+<p>Live: <a href="https://pralay-sih-fixed.vercel.app">pralay-sih-fixed.vercel.app</a> · Code: <a href="https://github.com/vaibhavy06/Pralay-sih-project">github.com/vaibhavy06/Pralay-sih-project</a></p>
+</article></main><footer><div class="wrap">© 2026 Vaibhav Yadav · B.Tech CSE, MPEC Kanpur · <a href="https://github.com/vaibhavy06">GitHub</a></div></footer></body></html>

@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can Self-Organizing Nanowire Networks Develop Emergent Intelligence? — Vaibhav Yadav</title><meta name="description" content="Topology-aware stochastic reservoir computing in nanowire networks: six research gaps, a testable hypothesis, and measurable MC/NL/G framing — without consciousness claims.">
+<meta property="og:title" content="Can Self-Organizing Nanowire Networks Develop Emergent Intelligence?"><meta property="og:description" content="Topology-aware stochastic reservoir computing in nanowire networks: six research gaps, a testable hypothesis, and measurable MC/NL/G framing — without consciousness claims."><meta property="og:type" content="article">
+<link rel="stylesheet" href="../assets/style.css"><link rel="alternate" type="application/rss+xml" title="Vaibhav Yadav Blog" href="../feed.xml"></head>
+<body><header><div class="wrap"><nav><a class="brand" href="../index.html">Vaibhav<span>.</span>dev</a><div><a href="../index.html">Posts</a> &nbsp; <a href="../about.html">About</a> &nbsp; <a href="../tags.html">Tags</a> &nbsp; <a href="../feed.xml">RSS</a></div></nav></div></header>
+<main class="wrap"><article><p class="meta">2026-12-31 · Vaibhav Yadav</p><h1>Can Self-Organizing Nanowire Networks Develop Emergent Intelligence?</h1><p><a class="tag" href="../tags.html#research">research</a> <a class="tag" href="../tags.html#neuromorphic">neuromorphic</a> <a class="tag" href="../tags.html#reservoir-computing">reservoir-computing</a> <a class="tag" href="../tags.html#nanowires">nanowires</a></p>
+<p><em>A research direction, not a claim. This post frames questions I want to investigate, the gaps I think matter, and how I would measure progress. A systematic literature review is needed before any novelty claim — several groups (notably around self-organizing nanowire networks and atomic switch networks) have already published important work here.</em></p>
+<h2>Why nanowire networks?</h2>
+<p>Self-organizing nanowire networks are physical systems made of many nanoscale wires whose junctions can switch, remember, and adapt. Instead of programming every connection, the network's structure and dynamics emerge from fabrication and stimulation. That makes them a natural candidate for <strong>physical reservoir computing</strong>: feed a time-varying input into a rich dynamical system, then train only a simple readout layer.</p>
+<p>The interesting question is not "is it conscious?" — I make no such claim, and nothing in this direction requires one. The useful question is narrower and measurable:</p>
+<div class="eq">Can topology-aware, stochastic nanowire reservoirs compute temporal tasks better — per unit energy — than topology-blind baselines?</div>
+<h2>The idea: topology-aware stochastic reservoir computing</h2>
+<p>Most reservoir models treat the network as a random graph with fixed weights. A nanowire network is different in three ways: its topology is physical and measurable, its junctions are stochastic, and its connectivity changes with use. My proposed framing uses all three:</p>
+<ul>
+<li><strong>Topology-aware:</strong> model the actual graph — degree distribution, clustering, path lengths, hub structure — instead of assuming random connectivity.</li>
+<li><strong>Stochastic:</strong> treat junction switching as probabilistic, and ask whether noise helps computation (stochastic resonance) or only hurts it.</li>
+<li><strong>Adaptive:</strong> let repeated stimulation reshape effective connectivity, then measure whether the reservoir improves on the task it was exposed to.</li>
+</ul>
+<h2>How I would measure it: MC / NL / G</h2>
+<p>Reservoir computing already has good measurable quantities. I would frame every experiment around three:</p>
+<table><tr><th>Metric</th><th>Meaning</th><th>Question it answers</th></tr>
+<tr><td><strong>MC</strong> — Memory Capacity</td><td>How well past inputs can be reconstructed from the current state</td><td>Does the network remember?</td></tr>
+<tr><td><strong>NL</strong> — Nonlinearity</td><td>How richly inputs are transformed, beyond a linear map</td><td>Does it compute, or just echo?</td></tr>
+<tr><td><strong>G</strong> — Generalisation</td><td>Performance on unseen inputs from the same task family</td><td>Does it learn structure, or memorise noise?</td></tr></table>
+<p>For a readout trained by ridge regression, the standard setup is:</p>
+<div class="eq">x(t+1) = f( W<sub>res</sub> x(t) + W<sub>in</sub> u(t) + ξ(t) ), &nbsp; y(t) = W<sub>out</sub> x(t)</div>
+<p>where <em>ξ(t)</em> is junction noise. The research question becomes: how do MC, NL and G vary as topology and noise level change?</p>
+<h2>Six research gaps I want to examine</h2>
+<ol>
+<li><strong>Topology vs. performance:</strong> Do measured graph properties (clustering, hubs, small-worldness) predict MC/NL/G, or is total junction count all that matters?</li>
+<li><strong>Noise optimum:</strong> Is there a stochastic-resonance sweet spot where junction noise improves task performance?</li>
+<li><strong>Adaptation:</strong> Does stimulation-induced connectivity change improve later performance on related tasks — a physical analogue of learning?</li>
+<li><strong>Energy accounting:</strong> What is the true energy per inference, including readout and measurement overhead, versus a small digital baseline?</li>
+<li><strong>Reproducibility:</strong> How much do nominally identical fabricated networks differ, and can topology-aware calibration absorb that variance?</li>
+<li><strong>Scaling:</strong> Do MC/NL/G saturate with network size, and where is the useful operating point?</li>
+</ol>
+<h2>Hypothesis</h2>
+<div class="eq">H1: At fixed junction count and energy budget, reservoirs with higher clustering and hub structure achieve higher MC and G on temporal tasks than degree-matched random topologies, with an intermediate noise level maximising performance.</div>
+<p>That is falsifiable: build or simulate degree-matched controls, sweep noise, and compare. If topology does not matter beyond degree, H1 dies — and that itself is a publishable, useful answer.</p>
+<h2>Papers and directions to examine first</h2>
+<ul>
+<li>Work on self-organizing nanowire networks and emergent dynamics (e.g. the Sydney group around Zdenka Kuncic, and atomic switch network research).</li>
+<li>Reservoir computing foundations: echo state networks, memory capacity measures, and physical reservoir computing reviews.</li>
+<li>Stochastic resonance in neuromorphic devices.</li>
+<li>Graph-theoretic analysis of physical neural networks.</li>
+</ul>
+<div class="note"><strong>Honesty note:</strong> This is a direction I am exploring as a student researcher. I have not run these experiments, and I am not claiming novelty. The next step is a systematic literature review to map what is already known before designing any simulation or experiment. No consciousness claims are made or needed — "emergent intelligence" here means measurable computational capability emerging from network dynamics, nothing more.</div>
+<h2>Why this excites me</h2>
+<p>Software AI scales by adding compute. Physical networks might scale by adding <em>structure</em>. If topology itself does part of the computation, that changes how we think about efficient intelligence — and it is a question a student with simulations, graph tools and patience can genuinely contribute to.</p>
+</article></main><footer><div class="wrap">© 2026 Vaibhav Yadav · B.Tech CSE, MPEC Kanpur · <a href="https://github.com/vaibhavy06">GitHub</a></div></footer></body></html>
