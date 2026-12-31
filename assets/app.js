@@ -14,7 +14,7 @@ const links=$$('#toc a');addEventListener('scroll',()=>{let cur=0;prose.querySel
 $('#shareBtn')?.addEventListener('click',async e=>{try{await navigator.share({title:document.title,url:location.href})}catch{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied'}});
 // search
 const base=location.pathname.includes('/posts/')?'':'posts/';
-const ARTICLES=[
+const ARTICLES=[ ['Three Nature Papers in Eight Days — Bottlenecks, Loopholes, and Gaps I Can Fill','neuromorphic research loihi memristor cognitive map rag nature gaps',base+'neuromorphic-three-nature-papers-gap-analysis.html'],
 ['The Cloud Rabbit, Reverse-Engineered: What the R1 Really Was','systems engineering research rabbit r1 lam playwright security cloud',base+'cloud-rabbit-reverse-engineered.html'],
 ['Can Self-Organizing Nanowire Networks Develop Emergent Intelligence?','neuromorphic research nanowire reservoir',base+'nanowire-networks-emergent-intelligence.html'],
 ['Building PRALAY: Production Lessons That Hurt','systems engineering disaster fastapi react',base+'building-pralay-production-lessons.html'],
