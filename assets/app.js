@@ -15,6 +15,7 @@ $('#shareBtn')?.addEventListener('click',async e=>{try{await navigator.share({ti
 // search
 const base=location.pathname.includes('/posts/')?'':'posts/';
 const ARTICLES=[
+['The Cloud Rabbit, Reverse-Engineered: What the R1 Really Was','systems engineering research rabbit r1 lam playwright security cloud',base+'cloud-rabbit-reverse-engineered.html'],
 ['Can Self-Organizing Nanowire Networks Develop Emergent Intelligence?','neuromorphic research nanowire reservoir',base+'nanowire-networks-emergent-intelligence.html'],
 ['Building PRALAY: Production Lessons That Hurt','systems engineering disaster fastapi react',base+'building-pralay-production-lessons.html'],
 ['Advanced RAG Studio: Hybrid Search','artificial intelligence rag llm bm25',base+'advanced-rag-studio-hybrid-search.html'],
