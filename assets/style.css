@@ -94,3 +94,5 @@ footer .footgrid a{display:block;margin:8px 0;color:var(--muted)}
 
 .art-rabbit:before{background:radial-gradient(circle at 68% 38%,#ff6a00 0 54px,transparent 55px),radial-gradient(circle at 30% 70%,#191919 0 4px,transparent 5px),linear-gradient(25deg,transparent 49.7%,#b9b3a6 50%,transparent 50.3%),linear-gradient(-35deg,transparent 49.7%,#d8d2c4 50%,transparent 50.3%),#EDE9DF}
 .ref{font-size:.92em}
+
+.coverFig,.cardFig,.inFig{margin:0;overflow:hidden}.coverFig img{width:100%;height:440px;object-fit:cover;display:block}.coverFig figcaption,.inFig figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);padding:10px 2px;text-align:left}.cardFig img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .6s}.story:hover .cardFig img,.featured:hover .cardFig img{transform:scale(1.04)}.featured .cardFig img{height:460px}.inFig{margin:36px 0}.inFig img{width:100%;height:340px;object-fit:cover;display:block}@media(max-width:640px){.coverFig img{height:260px}.featured .cardFig img{height:280px}.inFig img{height:220px}}
